@@ -68,6 +68,7 @@ Station-level tables are connected to the `stations` table using `station_id`.
 
 ## Repository Structure
 
+```text
 India-Air-Quality-SQL-Analysis/
 │
 ├── README.md
