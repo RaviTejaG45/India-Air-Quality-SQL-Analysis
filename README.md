@@ -30,41 +30,54 @@ The dataset contains five tables with approximately 3.43 million records.
 
 ## Database Structure
 
+The project contains five tables:
+
 - `city_day` – Daily air quality measurements by city.
 - `city_hour` – Hourly air quality measurements by city.
 - `station_day` – Daily air quality measurements by monitoring station.
 - `station_hour` – Hourly air quality measurements by monitoring station.
 - `stations` – Monitoring station details, including station name, city, state and status.
 
-Station-level tables are connected to the `stations` table using `station_id`.
+### Table Relationships
+
+- `stations.station_id` connects with `station_day.station_id`.
+- `stations.station_id` connects with `station_hour.station_id`.
+- City-level tables contain city-based air quality measurements.
 
 ## SQL Analysis
 
-1. City-level AQI analysis.
-2. Average pollutant concentration analysis.
-3. Yearly, monthly and seasonal AQI trends.
-4. Unhealthy AQI days across cities.
-5. Hourly and time-of-day pollution patterns.
-6. State-level air quality comparisons.
-7. Monitoring station performance analysis.
-8. Daily and hourly AQI comparisons.
-9. Month-over-month AQI trends.
-10. Identification of continuously worsening AQI trends.
-11. State ranking based on unhealthy AQI observations.
+The project covers the following business analysis areas:
+
+1. Identifying cities with the highest and lowest average AQI.
+2. Analyzing average pollutant concentrations.
+3. Comparing yearly AQI averages.
+4. Analyzing AQI distribution across categories.
+5. Identifying monthly and seasonal AQI patterns.
+6. Comparing PM2.5 and PM10 concentrations across cities.
+7. Calculating unhealthy AQI day percentages by city.
+8. Analyzing hourly AQI patterns.
+9. Comparing air quality across different times of the day.
+10. Identifying states with higher average AQI.
+11. Finding highly polluted monitoring stations.
+12. Comparing daily and hourly station AQI.
+13. Analyzing monthly AQI changes by city.
+14. Identifying stations performing worse than their state average.
+15. Detecting cities with continuously worsening monthly AQI.
+16. Ranking states by unhealthy AQI observations.
 
 ## SQL Concepts Used
 
-- Aggregate Functions: COUNT(), AVG(), ROUND()
-- Filtering: WHERE, HAVING, FILTER
-- Grouping: GROUP BY
-- Joins: INNER JOIN
-- CTEs: WITH
-- Window Functions: LAG(), AVG() OVER()
-- Ranking: DENSE_RANK()
-- Conditional Logic: CASE WHEN
-- Date Functions: EXTRACT(), DATE_TRUNC()
-- Set Operations: UNION ALL
-- NULL handling and percentage calculations
+- **Aggregate Functions:** `COUNT()`, `AVG()`, `ROUND()`, `MAX()`, `MIN()`
+- **Filtering:** `WHERE`, `HAVING`, `FILTER`
+- **Grouping and Sorting:** `GROUP BY`, `ORDER BY`
+- **Joins:** `INNER JOIN`
+- **Common Table Expressions:** `WITH`, multiple CTEs
+- **Window Functions:** `LAG()`, `AVG() OVER()`
+- **Ranking Functions:** `DENSE_RANK()`
+- **Conditional Logic:** `CASE WHEN`
+- **Date Functions:** `EXTRACT()`, `DATE_TRUNC()`
+- **Set Operations:** `UNION ALL`
+- **Data Handling:** NULL handling and percentage calculations
 
 ## Repository Structure
 
@@ -79,7 +92,3 @@ India-Air-Quality-SQL-Analysis/
     ├── 02_time_based_analysis.sql
     ├── 03_station_level_analysis.sql
     └── 04_advanced_analysis.sql
-
-## Objective
-
-To use SQL-based analysis to explore Indian air quality data, identify pollution trends, and generate meaningful insights from city-level and station-level measurements.
